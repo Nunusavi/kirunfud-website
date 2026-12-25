@@ -2,10 +2,10 @@ import {companies, contact} from './content.js'
 
 const home = 'https://krinfud.com/'
 const {name, logo} = companies.digitals
-const title = `${name} | Digital Marketing Agency in Addis Ababa`
-const description = 'Krinfud Digitals is a digital marketing agency in Addis Ababa, Ethiopia. Explore our branding, influencer campaigns, creative ads and web design across Africa.'
+const title = `${name} | Creative Advertising Agency in Ethiopia`
+const description = 'Krinfud Digitals is a leading Ethiopian creative, advertising, branding, and integrated marketing communications agency headquartered in Addis Ababa, Ethiopia.'
 export const shareImage = 'images/krinfud-digitals.jpg'
-const shareAlt = 'Krinfud Digitals, digital marketing and brand strategy for Africa, with an Addis Ababa skyline collage'
+const shareAlt = 'Krinfud Digitals, advertising, marketing communications, and brand strategy for Africa, with an Addis Ababa skyline collage'
 
 export const robots = `User-agent: *
 Allow: /
