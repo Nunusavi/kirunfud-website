@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -R krinfud-assets inquiry.php robots.txt sitemap.xml index.html "$HOME/public_html/"

@@ -1,0 +1,7 @@
+# Only the deployable site should be accessible when Apache serves this checkout.
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^(?:index\.html|inquiry\.php|robots\.txt|sitemap\.xml)?$ - [END]
+RewriteRule ^krinfud-assets/(?:images/|fonts/)?[A-Za-z0-9_-]+\.(?:css|js|svg|webp|png|jpg|woff2|txt)$ - [END]
+RewriteRule ^\.well-known/(?:acme-challenge|pki-validation)/[A-Za-z0-9_.-]+$ - [END]
+RewriteRule ^ - [F]

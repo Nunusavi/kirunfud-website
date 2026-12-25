@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+// Server settings only. The host supplies the sender when INQUIRY_FROM is empty.
+const INQUIRY_TO = 'contact@krinfud.com';
+const INQUIRY_FROM = INQUIRY_TO;
+
 // The upload bundle contains no customer data. Only the server account can read submissions.
 ini_set('display_errors', '0');
 header('Cache-Control: no-store');
@@ -28,6 +32,36 @@ function reply(int $status, array $result): void {
 
 function invalid(string $field, string $message): void {
     reply(422, ['field' => $field, 'error' => $message]);
+}
+
+function notifyTeam(array $data, string $service): bool {
+    if (!function_exists('mail') || !filter_var(INQUIRY_TO, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+    $headers = [
+        'Reply-To' => $data['email'],
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => 'base64',
+    ];
+    if (INQUIRY_FROM !== '') {
+        if (!filter_var(INQUIRY_FROM, FILTER_VALIDATE_EMAIL)) return false;
+        $headers['From'] = 'Krinfud Digitals <' . INQUIRY_FROM . '>';
+    }
+    $body = implode("\r\n", [
+        'New project inquiry from the Krinfud Digitals website',
+        '',
+        'Service: ' . $service,
+        'Name: ' . $data['name'],
+        'Email: ' . $data['email'],
+        'Phone: ' . $data['phone'],
+        'Company: ' . ($data['company'] !== '' ? $data['company'] : 'Not provided'),
+        'Received: ' . $data['created_at'],
+        '',
+        'Project description',
+        $data['message'],
+    ]);
+    return mail(INQUIRY_TO, 'New Krinfud website inquiry', chunk_split(base64_encode($body)), $headers);
 }
 
 function privateFolder(): string {
@@ -92,7 +126,9 @@ if (!is_array($body)) {
     reply(400, ['error' => 'Invalid request. Please try again.']);
 }
 
-$services = /* SERVICE_IDS */ [];
+$services = json_decode(<<<'SERVICES'
+/* SERVICE_NAMES */
+SERVICES, true, 512, JSON_THROW_ON_ERROR);
 $limits = ['name'=>100, 'email'=>254, 'phone'=>32, 'company'=>150, 'service'=>64, 'message'=>4000];
 $data = [];
 foreach ($limits as $field => $max) {
@@ -103,12 +139,14 @@ foreach ($limits as $field => $max) {
     $data[$field] = preg_replace('/^\s+|\s+$/u', '', $value);
 }
 if (!preg_match('/^.{2}/us', $data['name'])) invalid('name', 'Enter your full name.');
-if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) invalid('email', 'Enter a complete email address.');
+if (strpbrk($data['email'], "\r\n") !== false || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+    invalid('email', 'Enter a complete email address.');
+}
 $digits = strlen(preg_replace('/\D/', '', $data['phone']));
 if (!preg_match('/^\+?[0-9 ()-]+$/D', $data['phone']) || $digits < 7 || $digits > 15) {
     invalid('phone', 'Enter a phone number with 7 to 15 digits.');
 }
-if (!in_array($data['service'], $services, true)) invalid('service', 'Select a service.');
+if (!isset($services[$data['service']])) invalid('service', 'Select a service.');
 if (!preg_match('/^.{10}/us', $data['message'])) invalid('message', 'Describe your project in at least 10 characters.');
 
 try {
@@ -125,5 +163,15 @@ try {
 } catch (Throwable $e) {
     error_log('Krinfud inquiry storage failed. Check private directory permissions and disk quota.');
     reply(503, ['error' => 'We couldn’t save your inquiry. Please try again shortly.']);
+}
+// A saved inquiry is still received if the host cannot accept outgoing mail.
+try {
+    $accepted = notifyTeam($data, $services[$data['service']]);
+} catch (Throwable $e) {
+    $accepted = false;
+}
+if (!$accepted) {
+    error_log('Krinfud inquiry saved but mail was not accepted. Check mail settings. Reference ' . basename($file));
+    rename($file . '.json', $file . '.mail-failed.json');
 }
 reply(201, ['saved' => true]);

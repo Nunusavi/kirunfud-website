@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 324" fill="#5f4943">
+  <g transform="translate(22 42) rotate(-14 15 15)" fill="none" stroke="#5f4943" stroke-width="2.8">
+    <rect x="2" y="2" width="26" height="26" rx="8"/><circle cx="15" cy="15" r="6.3"/><circle cx="22" cy="8" r=".45"/>
+  </g>
+  <g transform="translate(186 86) rotate(13 12 12)">
+    <path d="M14 0h5q.5 6 7 7v5q-4 0-7-2v10a9 9 0 1 1-10-9v5a4 4 0 1 0 5 4Z"/>
+  </g>
+  <g transform="translate(340 31) rotate(-13 12 12)">
+    <path d="M5 2Q0 3 0 13t5 11q11 1 22 0 5-1 5-11T27 2Q16 1 5 2M13 8l9 5-9 5Z" fill-rule="evenodd"/>
+  </g>
+  <g transform="translate(87 203) rotate(9 14 14)">
+    <path d="M14 0a14 14 0 0 0-2 27.86V18H8v-5h4V9q0-7 9-5v4q-5-1-5 2v3h5l-1 5h-4v9.86A14 14 0 0 0 14 0"/>
+  </g>
+  <g transform="translate(250 254) rotate(-15 14 14)">
+    <path d="M3 0Q0 0 0 3v22q0 3 3 3h22q3 0 3-3V3q0-3-3-3ZM4 10h4v14H4ZM4 6a2.15 2.15 0 1 1 4.3 0 2.15 2.15 0 1 1-4.3 0M11 10h4v2q2-3 5-2 4 0 4 6v8h-4v-8q0-5-5-2v10h-4Z" fill-rule="evenodd"/>
+  </g>
+  <path transform="translate(375 168) rotate(6 12 12)" d="M1 12 29 1q2-1 1 3l-4 22q0 2-2 1l-11-8 12-13-16 11-8-3q-2-1 0-2"/>
+</svg>

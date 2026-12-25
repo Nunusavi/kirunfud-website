@@ -6,7 +6,7 @@ import {firefox} from 'playwright-core'
 import axe from 'axe-core'
 import {createApp} from '../server.js'
 import {openStore} from '../inquiries.js'
-import {services,contact,clients,companies,work} from '../content.js'
+import {services,serviceGroups,contact,clients,companies,work} from '../content.js'
 
 const dir = mkdtempSync(join(tmpdir(),'krinfud-browser-'))
 const store = openStore(dir)
@@ -49,16 +49,26 @@ try {
     await page.setViewportSize({width,height})
     const logo = await page.locator('header .logo img').evaluate(async img=>{await img.decode();return new URL(img.currentSrc).pathname})
     assert.equal(logo, width <= 740 ? '/mark.svg' : '/krinfud-digitals.svg')
-    const overflows = await page.evaluate(()=>[...document.querySelectorAll('body, .wrap:not(.hero),.hero-copy,.actions,.service,.campaign,form,label,footer,.companies,.controls')].filter(el=>el.scrollWidth > el.clientWidth+1).map(el=>el.className||el.tagName))
+    assert.equal(await page.locator('header .logo img').evaluate(img=>getComputedStyle(img).filter),'none')
+    const overflows = await page.evaluate(()=>[...document.querySelectorAll('body, .wrap:not(.hero),.hero-copy,.service-group,.service,.campaign,form,label,footer,.companies,.controls')].filter(el=>el.scrollWidth > el.clientWidth+1).map(el=>el.className||el.tagName))
     assert.deepEqual(overflows,[],width+'px overflow: '+overflows)
     if ([390,1440].includes(width)) {
       await page.evaluate(async()=>{
-        await Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()}))
+        await Promise.all(Array.from(document.querySelectorAll('img[src]'),img=>{img.loading='eager';return img.decode()}))
       })
       if (process.env.SCREENSHOTS) {
         const path = join(process.env.SCREENSHOTS,width === 1440 ? "desktop" : "mobile")
         await page.screenshot({path:path+".jpg",quality:90,fullPage:true})
         await page.screenshot({path:path+"-hero.png"})
+        if (width === 1440) {
+          await page.setViewportSize({width,height:1290})
+          await page.locator('#services').evaluate(el=>el.scrollIntoView())
+          await page.screenshot({path:join(process.env.SCREENSHOTS,'services.png')})
+          await page.setViewportSize({width,height})
+          await page.locator('#work').evaluate(el=>el.scrollIntoView())
+          await page.screenshot({path:join(process.env.SCREENSHOTS,'projects.jpg'),quality:92})
+          await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}))
+        }
       }
       await page.evaluate(axe.source)
       const violations = await page.evaluate(async ()=>(await window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]))
@@ -69,7 +79,10 @@ try {
   await page.setViewportSize({width:1280,height:800})
   assert.ok(await page.locator('.slide:visible .tower img[src="/images/cbe-tower.webp"]').isVisible())
   assert.equal(await page.locator('[name=budget]').count(),0)
-  assert.equal(await page.locator('.stamp img[src="/black-mark.svg"]').count(),4)
+  assert.equal(await page.locator('.stamp img[src="/mark.svg"]').count(),3)
+  assert.equal(await page.locator('.stamp-bole img').getAttribute('src'),'/sabi-media-production.png')
+  assert.equal(await page.locator('.companies [data-company="sabi"] img').getAttribute('alt'),'Sabi Media Production')
+  assert.equal(await page.locator('.filters [data-filter="sabi"]').innerText(),'Sabi Media Production')
   assert.equal(await page.locator('h1').innerText(),'Krinfud\nDigitals.')
   assert.equal(await page.locator('#work h2').innerText(),'Projects.')
   assert.equal(await page.locator('.campaign:visible').count(),work.length)
@@ -114,15 +127,27 @@ try {
       await page.screenshot({path:join(process.env.SCREENSHOTS,slide==='03'?'museum.png':'bole.png')})
     }
   }
+  for (const key of ['events','sabi']) {
+    const link = page.locator('.companies [data-company="'+key+'"]')
+    assert.equal(await link.getAttribute('href'),'https://'+key+'.kirunfud.com/')
+    assert.equal(await link.getAttribute('data-filter'),null)
+  }
+  await click('.companies [data-company="digitals"]')
+  await hash('work')
+  assert.equal(await page.locator('.filters [aria-pressed=true]').getAttribute('data-filter'),'digitals')
   for (const key of Object.keys(companies)) {
-    await click('.companies [data-filter="'+key+'"]')
-    await hash('work')
+    await click('.filters [data-filter="'+key+'"]')
     assert.equal(await page.locator('.filters [aria-pressed=true]').getAttribute('data-filter'),key)
     assert.deepEqual(await page.locator('.campaign:visible h3').allTextContents(),work.filter(w=>w.company===key).map(w=>w.name))
-    await click('header .logo')
   }
   await click('.filters [data-filter="all"]')
   assert.equal(await page.locator('.campaign:visible').count(),work.length)
+  for (const index of [0,1,2]) {
+    const tile = page.locator('.portfolio button').nth(index)
+    await tile.click()
+    assert.equal(await page.locator('#viewer[open] img').getAttribute('src'),await tile.locator('img').getAttribute('src'))
+    await click('#viewer .close')
+  }
   await page.locator('.ticker').focus()
   await page.keyboard.press('ArrowRight')
   await page.waitForFunction(()=>document.querySelector('.ticker').scrollLeft > 0)
@@ -135,12 +160,24 @@ try {
   assert.equal(await value('select'),'collaboration')
   await click('footer .mono')
   await hash('home')
-  await click('.actions .outline')
+  assert.equal(await page.locator('.hero-copy .button').count(),0)
+  assert.equal(await page.locator('.hero-copy .companies a').count(),Object.keys(companies).length)
+  assert.equal(await page.textContent('nav [href="#services"]'),'Services')
+  await click('nav [href="#services"]')
   await hash('services')
+  assert.deepEqual(await page.locator('.service-group>div h3').allTextContents(),['360° Marketing','Digital Marketing'])
+  assert.deepEqual(serviceGroups.map(g=>g.services.map(s=>s.id)),[
+    ['btl','atl','ttl'],['branding','strategy','campaigns','collaboration','community','creative','web']
+  ])
+  for (const [index,group] of serviceGroups.entries()) {
+    const options = page.locator('optgroup').nth(index)
+    assert.equal(await options.getAttribute('label'), group.name)
+    assert.deepEqual(await options.locator('option').allTextContents(),group.services.map(s=>s.name))
+  }
   for (const {id} of services) {
     await click('button[aria-controls="'+id+'"]')
     assert.equal(await page.locator('dialog[open]').getAttribute('id'),id)
-    if (['marketing','btl','atl','digital','campaigns','community','creative','collaboration'].includes(id)) {
+    if (id !== 'strategy') {
       await click('dialog[open] a')
       await hash('contact')
       assert.equal(await value('select'),id)

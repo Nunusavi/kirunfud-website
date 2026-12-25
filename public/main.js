@@ -69,7 +69,6 @@ function showArtwork(direction, manual = false) {
   slide.hidden = false
   stamps[current].hidden = false
   $('.counter b').textContent = String(current+1).padStart(2,'0')
-  $('.counter').style.setProperty('--progress', (current+1)*100/slides.length+'%')
   schedule()
 }
 motion.addEventListener('change', schedule)
@@ -103,9 +102,18 @@ function resetView() {
 document.querySelectorAll('[aria-haspopup="dialog"]').forEach(button => {
   const dialog = document.getElementById(button.getAttribute('aria-controls'))
   button.onclick = () => {
+    if (dialog.id === 'viewer') {
+      const image = dialog.querySelector('img')
+      const thumbnail = button.querySelector('img')
+      image.src = thumbnail.getAttribute('src')
+      image.width = Math.max(560, Math.round(thumbnail.naturalWidth * 1.3))
+      image.alt = thumbnail.alt
+    }
     dialog.showModal()
     schedule()
   }
+})
+document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close()
   dialog.addEventListener('click', e => {
     const box = dialog.getBoundingClientRect()

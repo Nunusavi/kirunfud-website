@@ -3,9 +3,10 @@ import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {openStore, validate} from './inquiries.js'
 import {render} from './page.js'
+import {robots, sitemap} from './seo.js'
 
 const types = {
-  '.svg':'image/svg+xml', '.webp':'image/webp', '.woff2':'font/woff2',
+  '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.webp':'image/webp', '.woff2':'font/woff2',
   '.js':'text/javascript', '.css':'text/css', '.txt':'text/plain'
 }
 const headers = {
@@ -76,6 +77,8 @@ export function createApp(store) {
     if (path === '/api/inquiries' && request.method === 'POST') return submit(request)
     if (!['GET','HEAD'].includes(request.method)) return response(405,'Method not allowed')
     if (path === '/') return response(200,html,'text/html; charset=utf-8','no-cache')
+    if (path === '/robots.txt') return response(200,robots,'text/plain; charset=utf-8','no-cache')
+    if (path === '/sitemap.xml') return response(200,sitemap,'application/xml; charset=utf-8','no-cache')
     const type = types[extname(path)]
     if (type && /^\/(?:images\/|fonts\/)?[\w-]+\.\w+$/.test(path)) {
       try {

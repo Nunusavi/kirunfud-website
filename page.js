@@ -1,4 +1,5 @@
-import { contact, keywords, services, work, clients, companies, artwork } from './content.js'
+import { contact, keywords, serviceGroups, work, clients, companies, artwork } from './content.js'
+import {searchMetadata} from './seo.js'
 
 const arrow = (direction = 'ne') => `<svg aria-hidden="true" class="arrow ${direction}" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>`
 const symbol = '<span class="symbol" aria-hidden="true"></span>'
@@ -7,7 +8,7 @@ const logo = '<a href="#home" class="logo" aria-label="Krinfud home"><picture><s
 const start = `<a class="button" href="#contact">Start a Project ${arrow()}</a>`
 const label = text => `<div class="label">${symbol} ${text}</div>`
 
-function stamp({image, seal, target, action}, index) {
+function stamp({image, seal, target, action, logo = 'mark.svg'}, index) {
   const event = target === 'tca'
   const tag = event ? 'button' : 'a'
   const link = event ? 'type="button" aria-haspopup="dialog" aria-controls="tca"' : `href="#${target}"`
@@ -16,14 +17,13 @@ function stamp({image, seal, target, action}, index) {
       <defs><path id="circle-${index}" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
       <text><textPath href="#circle-${index}" textLength="281">${seal} </textPath></text>
     </svg>
-    <img src="/black-mark.svg" width="52" height="52" alt="">
+    <img src="/${logo}" width="52" height="52" alt="">
   </${tag}>`
 }
 
 function gallery() {
   return `<div class="art">
     <div class="composition">
-      <div class="orbit"></div>
       <div class="portraits" id="slides" aria-live="off">
         ${artwork.map(({image, alt, target}, i) => `<div class="slide" ${i ? 'hidden' : ''}>
           <img ${i ? 'fetchpriority="low"' : 'fetchpriority="high"'} width="900" height="900" src="/images/${image}.webp" alt="${alt}">
@@ -31,7 +31,6 @@ function gallery() {
           ${target === 'tca' ? '<img class="trophy" width="610" height="1500" src="/images/trophy.webp" alt="">' : ''}
         </div>`).join('')}
       </div>
-      <svg aria-hidden="true" class="loop" viewBox="0 0 102 74"><path d="M4 62C48 -5 87 3 59 36S8 17 96 19M80 4l16 15-18 11"/></svg>
       ${artwork.map(stamp).join('')}
     </div>
     <dialog id="tca" class="event" aria-labelledby="award-title">
@@ -45,23 +44,27 @@ function gallery() {
   </div>`
 }
 
-function serviceCard(service, i) {
-  const {id, name, icon, summary, description, items} = service
-  const number = String(i+1).padStart(2, '0')
-  return `<article class="service">
-    <svg aria-hidden="true" viewBox="0 0 48 48">${icon}</svg>
-    <span class="index">/ ${number}</span>
-    <h3><button type="button" aria-haspopup="dialog" aria-controls="${id}">${name}<span aria-hidden="true" class="more">+</span></button></h3>
-    <p>${summary}</p>
-    <dialog id="${id}" aria-labelledby="${id}-title">
-      <button type="button" class="close round" aria-label="Close service details" autofocus>×</button>
-      ${label('Tier Service / '+number)}
-      <h3 id="${id}-title">${name}</h3>
-      <p>${description}</p>
-      <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
-      <a class="button" data-service="${id}" href="#contact">Start a Project ${arrow()}</a>
-    </dialog>
-  </article>`
+function serviceGroup({name, summary, services}) {
+  return `<section class="service-group">
+    <div>
+      <h3>${name}</h3>
+      <p>${summary}</p>
+    </div>
+    <ul>${services.map(({id, name: title, icon, description, items}) => `<li class="service">
+      <button type="button" aria-haspopup="dialog" aria-controls="${id}">
+        <svg aria-hidden="true" viewBox="0 0 48 48">${icon}</svg>
+        ${title}<span aria-hidden="true" class="more">+</span>
+      </button>
+      <dialog id="${id}" aria-labelledby="${id}-title">
+        <button type="button" class="close round" aria-label="Close service details" autofocus>×</button>
+        ${label(name)}
+        <h3 id="${id}-title">${title}</h3>
+        <p>${description}</p>
+        <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
+        <a class="button" data-service="${id}" href="#contact">Start a Project ${arrow()}</a>
+      </dialog>
+    </li>`).join('')}</ul>
+  </section>`
 }
 
 function clientRows() {
@@ -73,10 +76,12 @@ function clientRows() {
   }).join('')
 }
 
-function project({name, image, type, company, description, metrics = []}) {
+function project({name, image, imageAlts, type, company, description, metrics = []}) {
   return `<article class="campaign" data-company="${company}">
-    <div class="portfolio ${image}" role="img" aria-label="${name} project highlights">
-      ${[0,1,2].map(i=>`<img loading="lazy" alt="" src="/images/work-${image}-${i}.webp">`).join('')}
+    <div class="portfolio ${image}">
+      ${[1,0,2].map(i=>`<button type="button" aria-haspopup="dialog" aria-controls="viewer" aria-label="Enlarge ${imageAlts[i]}">
+        <img loading="lazy" alt="${imageAlts[i]}" src="/images/work-${image}-${i}.webp">
+      </button>`).join('')}
     </div>
     <div class="mono">${type}</div>
     <h3>${name}</h3><p>${description}</p>
@@ -84,15 +89,15 @@ function project({name, image, type, company, description, metrics = []}) {
   </article>`
 }
 
-function inquiry(showContactLinks) {
+function inquiry() {
   return `<section id="contact" class="section dark">
     <div class="wrap split">
       <div>
         ${label('Start a Project')}
         <h2>Let’s build a brand people remember<span>.</span></h2>
         <div class="details">
-          ${showContactLinks ? `<a href="tel:${contact.phone.replaceAll(' ', '')}">${contact.phone} ${arrow()}</a>
-          <a href="mailto:${contact.email}">${contact.email} ${arrow()}</a>` : ''}
+          <a href="tel:${contact.phone.replaceAll(' ', '')}">${contact.phone} ${arrow()}</a>
+          <a href="mailto:${contact.email}">${contact.email} ${arrow()}</a>
           <p>${globe} Addis Ababa, Ethiopia</p>
         </div>
       </div>
@@ -104,8 +109,10 @@ function inquiry(showContactLinks) {
           <label>Company name <small>(optional)</small><input name="company" autocomplete="organization" maxlength="150" placeholder="Your company"></label>
           <label class="wide">Service of interest<select required name="service">
             <option value="">Select a service</option>
-            ${services.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-            <option value="other">Other / Help me decide</option>
+            ${serviceGroups.map(({name,services}) => `<optgroup label="${name}">
+              ${services.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+            </optgroup>`).join('')}
+            <option value="other">Help me decide</option>
           </select></label>
           <label class="wide">Project description<textarea required name="message" rows="4" minlength="10" maxlength="4000" placeholder="Tell us about your goals, audience and timeline."></textarea></label>
           <div class="wide">
@@ -113,7 +120,7 @@ function inquiry(showContactLinks) {
             <button type="submit" class="button">Send Inquiry ${arrow()}</button>
           </div>
         </form>
-        <div hidden class="success" tabindex="-1">
+        <div hidden data-nosnippet class="success" tabindex="-1">
           ${symbol}<h3>Thanks for reaching out.</h3>
           <p>Your project inquiry has been received. Our team will be in touch.</p>
           <button class="button">Send another inquiry ${arrow()}</button>
@@ -123,20 +130,15 @@ function inquiry(showContactLinks) {
   </section>`
 }
 
-export function render({showContactLinks = true} = {}) {
+export function render({assetPath = '/'} = {}) {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Krinfud Digitals — Digital Marketing &amp; Brand Strategy for Africa</title>
-  <meta name="description" content="A digital marketing agency in Addis Ababa, Ethiopia. Explore Krinfud’s branding, digital design, marketing strategy and campaigns for African audiences.">
+  ${searchMetadata(assetPath)}
   <meta name="theme-color" content="#f9f8f4">
-  <meta property="og:title" content="Krinfud Digitals">
-  <meta property="og:description" content="Digital Marketing &amp; Brand Strategy for Africa">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="/images/cbe-tower.webp">
-  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/yellow-mark.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/main.js"></script>
@@ -149,7 +151,7 @@ export function render({showContactLinks = true} = {}) {
       <nav aria-label="Main" id="nav">
         <a href="#home" aria-current="location">Home</a>
         <a href="#about">About</a>
-        <a href="#services">Tier Service</a>
+        <a href="#services">Services</a>
         <a href="#work">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -161,23 +163,24 @@ export function render({showContactLinks = true} = {}) {
     <section id="home" aria-label="Introduction">
       <div class="wrap hero" role="group" aria-roledescription="carousel" aria-label="Krinfud showcase">
         <div class="hero-copy">
-          <div class="location mono">${globe} Addis Ababa, Ethiopia <i></i> Est. 2019</div>
+          <div class="location mono">${globe} Addis Ababa, Ethiopia <span aria-hidden="true">•</span> Est. 2019</div>
           <h1>Krinfud<br>Digitals<span>.</span></h1>
           <p>Digital Marketing &amp; Brand<br> Strategy for Africa</p>
-          <div class="actions">${start}<a class="button outline" href="#services">Tier Service ${arrow('down')}</a></div>
-        </div>
-        <div class="companies" role="group" aria-label="Projects by Krinfud company">
-          ${Object.entries(companies).map(([key,name]) => `<a href="#work" data-filter="${key}" aria-label="View ${name} projects"><img src="/krinfud-${key}.svg" alt="${name}" width="120" height="57"></a>`).join('')}
+          <div class="companies" role="group" aria-label="Our companies">
+            ${Object.entries(companies).map(([key,{name,logo,url}]) => `<a href="${url || '#work'}" data-company="${key}"${url ? '' : ` data-filter="${key}" aria-label="View ${name} projects"`}>
+              <img src="/${logo}" alt="${name}" width="120" height="57">
+            </a>`).join('')}
+          </div>
         </div>
         ${gallery()}
         <div class="controls">
-          <span class="counter mono"><b>01</b><i></i>${String(artwork.length).padStart(2,'0')}</span>
+          <span class="counter mono"><b>01</b> of ${String(artwork.length).padStart(2,'0')}</span>
           <button class="round previous" aria-label="Previous artwork" aria-controls="slides">${arrow('back')}</button>
           <button class="round next" aria-label="Next artwork" aria-controls="slides">${arrow('forward')}</button>
         </div>
       </div>
     </section>
-    <div class="ticker dark" role="region" aria-label="Our approach" tabindex="0">
+    <div class="ticker dark" data-nosnippet role="region" aria-label="Our approach" tabindex="0">
       <div class="belt">${[0,1].map(i=>`<div ${i?'aria-hidden="true"':''}>${keywords.map(k=>`<span>${symbol} ${k}</span>`).join('')}</div>`).join('')}</div>
     </div>
     <section id="about" class="section wrap split">
@@ -185,7 +188,7 @@ export function render({showContactLinks = true} = {}) {
       <div>
         ${label('Who we are')}
         <h2>Digital marketing in Africa<span>.</span></h2>
-        <p>Krinfud Digitals is a full-service digital marketing agency born in Ethiopia. Since 2019, we’ve helped brands tell their stories, build distinctive identities and connect with audiences across Africa.</p>
+        <p>Krinfud Digitals is a digital marketing agency based in Addis Ababa, Ethiopia. Since 2019, we’ve helped brands tell their stories, build distinctive identities and connect with audiences across Africa.</p>
         <p>We work with startups, established companies and international organizations entering Ethiopian and African markets. Our team combines audience research, cultural knowledge and digital design to build campaigns around the people you want to reach.</p>
         <a class="text-link" href="#work">Explore our projects ${arrow('se')}</a>
       </div>
@@ -201,8 +204,8 @@ export function render({showContactLinks = true} = {}) {
     </section>
     <section id="services" class="section wrap">
       ${label('What we do')}
-      <h2>Tier Service<span>.</span></h2>
-      <div class="services-grid">${services.map(serviceCard).join('')}</div>
+      <h2>Services<span>.</span></h2>
+      ${serviceGroups.map(serviceGroup).join('')}
     </section>
     <aside class="statement">
       <div class="wrap">
@@ -216,10 +219,15 @@ export function render({showContactLinks = true} = {}) {
       <div class="project-heading">
         <h2>Projects<span>.</span></h2>
         <div class="filters" role="group" aria-label="Filter projects by company" hidden>
-          ${Object.entries({all:'All', ...companies}).map(([key,name]) => `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${name.replace('Krinfud ', '')}</button>`).join('')}
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          ${Object.entries(companies).map(([key,{name}]) => `<button type="button" data-filter="${key}" aria-pressed="false">${name.replace('Krinfud ', '')}</button>`).join('')}
         </div>
       </div>
       <div class="work-grid">${work.map(project).join('')}</div>
+      <dialog id="viewer" aria-label="Project image">
+        <button type="button" class="close round" aria-label="Close image" autofocus>×</button>
+        <img alt="">
+      </dialog>
     </section>
     <section id="creators" class="collab split wrap section">
       <div>
@@ -230,7 +238,7 @@ export function render({showContactLinks = true} = {}) {
       </div>
       <div class="photo"><img width="623" height="623" loading="lazy" src="/images/collab.webp" alt="A cinematographer framing a shot"></div>
     </section>
-    ${inquiry(showContactLinks)}
+    ${inquiry()}
   </main>
   <footer class="dark">
     <div class="wrap"><a href="#home" class="logo" aria-label="Krinfud Digitals home"><img src="/wordmark.svg" width="120" height="57" alt=""></a><small>© ${new Date().getFullYear()} Krinfud Digitals</small><a class="mono" href="#home">Back to top ${arrow('up')}</a></div>

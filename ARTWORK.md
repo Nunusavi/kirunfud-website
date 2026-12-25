@@ -2,7 +2,7 @@
 
 The built-in image generation tool made the city collages and illustrative studio photographs. The CBE building in the first slide is a cutout of the supplied photograph. The other landmarks are artistic interpretations. The trophy comes from the supplied `Trophy.png`, converted to a transparent WebP at `public/images/trophy.webp`. It is a separate layer over Friendship Park. The 2026 event name matches its engraving and [Krinfud’s announcement](https://www.linkedin.com/company/krinfuddigitals).
 
-The desktop and tablet header uses the supplied Krinfud Digitals Logo-01.svg, copied to `public/krinfud-digitals.svg`. The stamps use the supplied black Artboard 11 symbol, cropped to its bounds in `public/black-mark.svg`.
+The desktop and tablet header uses the supplied Krinfud Digitals Logo-01.svg, copied to `public/krinfud-digitals.svg`. The mobile header, Krinfud stamps and section labels use the Krinfud symbol in `public/mark.svg`. The favicon uses the supplied yellow Artboard 10 SVG, copied to `public/yellow-mark.svg`.
 
 ## Current hero images
 
@@ -42,7 +42,7 @@ The 2026 profile (`00.pdf`) supplies the company logos and six project galleries
 | work-zte | 56, ZTE nubia |
 | work-awards | 57, Creative Awards |
 
-The hero links use the supplied Digitals, Event and Production logo SVGs. The following galleries come from the earlier *Krinfud Digitals Company Profille 2025.pdf*.
+The hero links use the supplied Krinfud Digitals and Events SVGs. The Sabi Media Production link and Bole stamp use `public/sabi-media-production.png`, an unchanged copy of the supplied burgundy `Sabi Logo Media and production-06.png`. The following galleries come from the earlier *Krinfud Digitals Company Profille 2025.pdf*.
 
 | Files | Source pages |
 | --- | --- |
@@ -53,7 +53,7 @@ The hero links use the supplied Digitals, Event and Production logo SVGs. The fo
 | work-hijra | 39 and 43, Hijra Bank stationery and web |
 | work-adey | 61, Adey Music Fest |
 
-The three sets of campaign metrics are from the original website brief. The TikTok Creative Awards description follows [Mack Dereje’s account of organizing the event](https://www.linkedin.com/posts/mack-dereje-24564b145_ethiopiancreativeawards-tiktokcreativeawards-activity-7473618769303572481-oWiA). The public contact details remain placeholders by request.
+The three sets of campaign metrics are from the original website brief. The TikTok Creative Awards description follows [Mack Dereje’s account of organizing the event](https://www.linkedin.com/posts/mack-dereje-24564b145_ethiopiancreativeawards-tiktokcreativeawards-activity-7473618769303572481-oWiA).
 
 The footer uses a white version of the supplied Krinfud Digitals Logo-01.svg in `public/wordmark.svg`.
 

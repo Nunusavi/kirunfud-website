@@ -61,3 +61,26 @@ test('rate limits writes and keeps private files and inquiries inaccessible',asy
     assert.equal((await request({url,method:'GET'})).status,404)
   }
 })
+
+test('serve search metadata and its referenced images without JavaScript', async () => {
+  const request = createApp({save:assert.fail})
+  const get = url => request({url,method:'GET'})
+  const {body:html} = await get('/')
+  const home = 'https://krinfud.com/'
+  assert.ok(html.includes(`rel="canonical" href="${home}"`))
+  assert.ok((await get('/robots.txt')).body.includes(`Sitemap: ${home}sitemap.xml`))
+  const map = await get('/sitemap.xml')
+  assert.match(map.headers['Content-Type'],/^application\/xml/)
+  assert.ok(map.body.includes(`<loc>${home}</loc>`))
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1]
+  assert.ok(image.startsWith(home))
+  const preview = await get(new URL(image).pathname)
+  assert.equal(preview.headers['Content-Type'],'image/jpeg')
+  assert.equal(preview.body.readUInt16BE(0),0xffd8)
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  for (const node of schema['@graph']) {
+    assert.equal(node.url,home)
+    const url = node.logo || node.primaryImageOfPage
+    if (url) assert.equal((await get(new URL(url).pathname)).status,200)
+  }
+})

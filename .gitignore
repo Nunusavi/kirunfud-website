@@ -10,3 +10,7 @@ data/
 /patches.txt
 /dist/krinfud-website/
 /dist/build-*/
+
+# Keep the original design exports locally. The web copy is sabi-media-production.png.
+/public/Sabi Logo Media and production-06.png
+/public/Sabi Logo media and production.png
