@@ -1,0 +1,12 @@
+node_modules/
+data/
+.env
+*.sqlite*
+*.pdf
+*:Zone.Identifier
+/Krinfud Logos/
+/Trophy.png
+/Commercial-Bank-of-Ethiopia-CBE-Tower.jpg
+/patches.txt
+/dist/krinfud-website/
+/dist/build-*/
