@@ -93,128 +93,131 @@ export const companies = {
   sabi: {name:'Sabi Media Production', logo:'sabi-media-production.png', url:'https://sabi.kirunfud.com/'}
 }
 
+export const projectCategories = {
+  advertising: 'Advertising',
+  social: 'Social media',
+  brand: 'Brand & web'
+}
+
 export const work = [
   {
-    name: 'Holland Dairy', image: 'holland', type: 'BTL marketing', company: 'digitals',
+    name: 'Holland Dairy', image: 'holland', category: 'advertising', type: 'Retail advertising', featured: true,
     imageAlts: [
       'Holland Dairy poster with a smiling man pointing at the viewer',
       'Holland Dairy superhero illustration in green and yellow',
       'Delivery truck wrapped in Holland Dairy graphics'
     ],
-    description: 'We took Holland Dairy’s green and white identity from illustrated posters to shop signs, fridges and delivery trucks.'
+    description: 'We turned Holland Dairy’s delivery trucks into moving ads for its yogurt. In stores, illustrated posters, shop signs and branded fridges carried the same signature green.'
   },
   {
-    name: 'TikTok Creative Awards', image: 'awards', type: 'Live events', company: 'events',
-    imageAlts: [
-      'TikTok Creative Awards guests on the red carpet',
-      'TikTok Creative Awards winner holding up a trophy',
-      'Awards presenter in the spotlight on stage'
-    ],
-    description: 'For the 2025 awards in Ethiopia, we coordinated creators, audience voting and live production, from the red carpet to the trophy presentations.'
-  },
-  {
-    name: 'beU Delivery', image: 'beu', type: '360° marketing & TV', company: 'sabi',
+    name: 'beU Delivery', image: 'beu', category: 'advertising', type: 'TV commercial & social ads',
     imageAlts: [
       'Friends playing video games in a beU Delivery Starter Pack post',
       'Customer choosing a meal in the beU Delivery app',
       'Food being served in a beU Delivery Starter Pack post'
     ],
-    description: 'We paired the “Delivery Made Easy” TV commercial with a series of Starter Pack posts showing what people order for everyday occasions.'
+    description: 'What do you order on game night? Our “Starter Pack” posts paired everyday plans with food orders, building on the “Delivery Made Easy” TV commercial.'
   },
   {
-    name: 'Awash Bank', image: 'awash', company: 'digitals', type: 'Digital campaign',
-    imageAlts: [
-      'Awash Bank illustration of a child celebrating Buhe',
-      'Three children in an illustrated Buhe greeting from Awash Bank',
-      'Awash Bank holiday greeting with a group in traditional clothing'
-    ],
-    description: 'We managed Awash Bank’s social channels and created campaigns for Buhe, World Saving Day and the bank’s digital ATMs.',
-    metrics: [['2M+', 'Impressions'], ['45%', 'Engagement increase']]
-  },
-  {
-    name: 'Hahu.jobs × Awaqi', image: 'hahu', company: 'digitals', type: 'Launch campaign',
-    imageAlts: [
-      'Awaqi Center launch poster with a robot and an upward arrow',
-      'Hahu.jobs and Awaqi Center launch artwork with a robot and a young man',
-      'Green gears in the Awaqi Center career campaign'
-    ],
-    description: 'We introduced the Hahu.jobs and Awaqi collaboration to young professionals through a launch series of social stories and short videos.',
-    metrics: [['1.5M', 'People reached'], ['12K', 'New engagements']]
-  },
-  {
-    name: 'Sewasew', image: 'sewasew', company: 'sabi', type: 'TV & digital campaign',
+    name: 'Sewasew', image: 'sewasew', category: 'advertising', type: 'TV commercial & digital ads',
     imageAlts: [
       'Cyclist listening to Sewasew music on a phone',
       'Sewasew music player beside an athlete training with ropes',
       'Listener relaxing at home with the Sewasew music player'
     ],
-    description: 'We produced a TV commercial and a digital campaign for Sewasew’s Universal Music partnership, showing how music fits into everyday life.',
+    description: 'To introduce Sewasew’s partnership with Universal Music, we showed the music player alongside listeners working out, cycling and relaxing at home.',
     metrics: [['3M+', 'Video views']]
   },
   {
-    name: 'Kadisco Asian Paints', image: 'kadisco', company: 'digitals', type: 'Brand activation',
+    name: 'Awash Bank', image: 'awash', category: 'social', type: 'Social media campaigns',
+    imageAlts: [
+      'Awash Bank illustration of a child celebrating Buhe',
+      'Three children in an illustrated Buhe greeting from Awash Bank',
+      'Awash Bank holiday greeting with a group in traditional clothing'
+    ],
+    description: 'We illustrated Buhe greetings for Awash Bank and managed social campaigns for World Saving Day and the bank’s digital ATMs.',
+    metrics: [['2M+', 'Impressions'], ['45%', 'Engagement increase']]
+  },
+  {
+    name: 'Hahu.jobs × Awaqi', image: 'hahu', category: 'social', type: 'Launch campaign',
+    imageAlts: [
+      'Awaqi Center launch poster with a robot and an upward arrow',
+      'Hahu.jobs and Awaqi Center launch artwork with a robot and a young man',
+      'Green gears in the Awaqi Center career campaign'
+    ],
+    description: 'A robot guide introduced young professionals to Awaqi Center. We carried the character and the “Level Up” message across launch posts, stories and short videos.',
+    metrics: [['1.5M', 'People reached'], ['12K', 'New engagements']]
+  },
+  {
+    name: 'Kadisco Asian Paints', image: 'kadisco', category: 'social', type: 'Art direction & social posts',
     imageAlts: [
       'Kadisco Asian Paints palette inspired by coffee cherries',
       'Peacock with a fan of Kadisco Asian Paints color swatches',
       'Kadisco paint colors matched to a traditional Ethiopian meal'
     ],
-    description: 'From the colors of a traditional meal to the feathers of a peacock, our social posts found paint palettes in familiar places. We also produced print materials and 3D visuals for brand activations.'
+    description: 'We turned coffee cherries, peacock feathers and a traditional Ethiopian meal into paint palettes. Each post helped people picture a familiar color on their walls.'
   },
   {
-    name: 'Hijra Bank', image: 'hijra', company: 'digitals', type: 'Brand design & web',
-    imageAlts: [
-      'White notebook with Hijra Bank branding',
-      'Blue notebook with the Hijra Bank logo',
-      'Hijra Bank homepage design'
-    ],
-    description: 'We brought Hijra Bank’s identity to its website, stationery and campaign materials, carrying the same blue and white design from a customer’s screen to the branch.'
-  },
-  {
-    name: 'Adey Music Fest', image: 'adey', company: 'events', type: 'Live events',
-    imageAlts: [
-      'Adey Music Fest stage with red and green lights',
-      'Adey Music Fest name on illuminated stage screens',
-      'Audience watching a live performance at Adey Music Fest'
-    ],
-    description: 'Our events team brought the festival identity onto the stage with giant screens, changing light and the Adey name framing the performers.'
-  },
-  {
-    name: 'iCog × Curious Learning', image: 'icog', type: 'Digital marketing', company: 'digitals',
+    name: 'iCog × Curious Learning', image: 'icog', category: 'social', type: 'Multilingual social ads',
     imageAlts: [
       'Curious Learning reading apps displayed above a phone',
       'Curious Learning story about a bird shown on a phone',
       'Children reading together on a phone in a Curious Learning ad'
     ],
-    description: 'We introduced families to Curious Learning’s reading apps with multilingual posts showing children, characters and activities from the apps.'
+    description: 'We paired headlines in Amharic and Afaan Oromo with stories and characters from the Curious Learning apps so families could preview what their children would read.'
   },
   {
-    name: 'ZTE nubia', image: 'zte', type: 'Product launch', company: 'events',
+    name: 'Hijra Bank', image: 'hijra', category: 'brand', type: 'Brand identity & web design',
     imageAlts: [
-      'ZTE nubia phone on a product display stand',
-      'Presenters on the ZTE nubia launch stage',
-      'Guest posing in the illuminated nubia photo booth'
+      'White notebook with Hijra Bank branding',
+      'Blue notebook with the Hijra Bank logo',
+      'Hijra Bank homepage design'
     ],
-    description: 'For the nubia launch, we set up a live stage, product displays and a photo booth where guests could try the phones.'
+    description: 'We used Hijra Bank’s blue and white palette across its website, stationery and campaign materials so customers would recognize the brand online and in the branch.'
   },
   {
-    name: 'Travel Ethiopia', image: 'travel', type: 'Web design & development', company: 'digitals',
+    name: 'Travel Ethiopia', image: 'travel', category: 'brand', type: 'Destination marketing & web design',
     imageAlts: [
       'Travel Ethiopia tour listings with landscape photography',
       'Travel Ethiopia homepage with a canyon photograph',
       'Travel Ethiopia destination guide with a photograph of a rock church'
     ],
-    description: 'We designed a travel site where visitors can explore popular tours, learn about Ethiopia’s history and plan a trip around the places they want to see.'
+    description: 'We paired landscape photography with tour listings and destination guides to help travelers choose a route and plan a trip through Ethiopia.'
   }
 ]
 
-export const clients = {
-  awash: 'Awash Bank', holland: 'Holland Dairy', chapa: 'Chapa', hahu: 'HaHuJobs',
-  beu: 'beU Delivery', hijra: 'Hijra Bank', nib: 'Nib Chocolate', addis: 'Addis Mercato',
-  arki: 'Arki Natural Mineral Water', minab: 'Minab IT Solutions',
-  kadisco: 'Kadisco Asian Paints', berhan: 'Berhan Bank', savor: 'Savor', zoma: 'Zoma Hair',
-  linkup: 'LinkUp', tripia: 'Tripia', nebret: 'Nebret Property Management', gella: 'Gella',
-  molto: 'Molto Terfo', zte: 'ZTE'
-}
+export const clients = [
+  ['Arifpay', 'arifpay.svg'],
+  ['Awash Bank', 'awash.webp'],
+  ['Kuriftu Resorts', 'kuriftu.svg'],
+  ['Holland Dairy', 'holland.webp'],
+  ['Habesha Beer', 'habesha.png'],
+  ['Chapa', 'chapa.webp'],
+  ['HaHuJobs', 'hahu.webp'],
+  ['Negus Malt', 'negus.jpg'],
+  ['beU Delivery', 'beu.webp'],
+  ['Hijra Bank', 'hijra.webp'],
+  ['Nib Chocolate', 'nib.webp'],
+  ['BGI Ethiopia', 'bgi.svg'],
+  ['Addis Mercato', 'addis.webp'],
+  ['Arki Natural Mineral Water', 'arki.webp'],
+  ['Minab IT Solutions', 'minab.webp'],
+  ['Jotun', 'jotun.svg'],
+  ['Kadisco Asian Paints', 'kadisco.webp'],
+  ['Coca-Cola', 'coca-cola.svg'],
+  ['Berhan Bank', 'berhan.webp'],
+  ['Philips Signify', 'philips.png', 'signify.svg'],
+  ['Savor', 'savor.webp'],
+  ['Zoma Hair', 'zoma.webp'],
+  ['Dabur', 'dabur.png'],
+  ['LinkUp', 'linkup.webp'],
+  ['Tripia', 'tripia.webp'],
+  ['Nebret Property Management', 'nebret.webp'],
+  ['Vatika Hair Oil', 'vatika.png'],
+  ['Gella', 'gella.webp'],
+  ['Molto Terfo', 'molto.webp'],
+  ['ZTE', 'zte.webp']
+]
 
 export const artwork = [
   {

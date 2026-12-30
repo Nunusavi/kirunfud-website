@@ -1,4 +1,4 @@
-import { contact, keywords, serviceGroups, work, clients, companies, artwork } from './content.js'
+import { contact, keywords, serviceGroups, projectCategories, work, clients, companies, artwork } from './content.js'
 import {searchMetadata} from './seo.js'
 
 const arrow = (direction = 'ne') => `<svg aria-hidden="true" class="arrow ${direction}" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>`
@@ -68,24 +68,30 @@ function serviceGroup({name, summary, services}) {
 }
 
 function clientRows() {
-  const logos = Object.entries(clients)
-  const middle = Math.ceil(logos.length / 2)
-  return [logos.slice(0, middle), logos.slice(middle)].map(row => {
-    const items = row.map(([key,name]) => `<li><img alt="${name}" src="/images/client-${key}.webp" loading="lazy"></li>`).join('')
+  const middle = Math.ceil(clients.length / 2)
+  return [clients.slice(0, middle), clients.slice(middle)].map(row => {
+    const items = row.map(([name, ...files]) => {
+      const logos = files.map((file, i) =>
+        `<img alt="${i === 0 ? name : ''}" src="/images/client-${file}" loading="lazy">`).join('')
+      return `<li>${logos}</li>`
+    }).join('')
     return `<div class="client-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div>`
   }).join('')
 }
 
-function project({name, image, imageAlts, type, company, description, metrics = []}) {
-  return `<article class="campaign" data-company="${company}">
+function project({name, image, imageAlts, type, category, featured, description, metrics = []}) {
+  return `<article class="campaign${featured ? ' featured' : ''}" data-category="${category}">
     <div class="portfolio ${image}">
-      ${[1,0,2].map(i=>`<button type="button" aria-haspopup="dialog" aria-controls="viewer" aria-label="Enlarge ${imageAlts[i]}">
+      ${(featured ? [0,1,2] : [1,0,2]).map(i=>`<button type="button" aria-haspopup="dialog" aria-controls="viewer" aria-label="Enlarge ${imageAlts[i]}">
         <img loading="lazy" alt="${imageAlts[i]}" src="/images/work-${image}-${i}.webp">
       </button>`).join('')}
     </div>
-    <div class="mono">${type}</div>
-    <h3>${name}</h3><p>${description}</p>
-    ${metrics.length ? `<dl>${metrics.map(([value,title]) => `<div><dt>${title}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+    <div class="campaign-copy">
+      <div class="mono">${type}</div>
+      <h3>${name}</h3><p>${description}</p>
+      ${metrics.length ? `<dl>${metrics.map(([value,title]) => `<div><dt>${title}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+      ${featured ? `<button type="button" class="view-campaign" aria-haspopup="dialog" aria-controls="viewer">View campaign ${arrow('ne')}</button>` : ''}
+    </div>
   </article>`
 }
 
@@ -167,7 +173,7 @@ export function render({assetPath = '/'} = {}) {
           <h1>Krinfud<br>Digitals<span>.</span></h1>
           <p>Advertising, <span>Marketing Communications,</span> <span>and Brand Strategy for Africa</span></p>
           <div class="companies" role="group" aria-label="Our companies">
-            ${Object.entries(companies).map(([key,{name,logo,url}]) => `<a href="${url || '#work'}" data-company="${key}"${url ? '' : ` data-filter="${key}" aria-label="View ${name} projects"`}>
+            ${Object.entries(companies).map(([key,{name,logo,url}]) => `<a href="${url || '#work'}" data-company="${key}"${url ? '' : ` aria-label="View ${name} projects"`}>
               <img src="/${logo}" alt="${name}" width="120" height="57">
             </a>`).join('')}
           </div>
@@ -194,6 +200,19 @@ export function render({assetPath = '/'} = {}) {
       </div>
     </section>
     <section class="clients wrap" aria-labelledby="client-heading">
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="client-white" color-interpolation-filters="sRGB">
+            <feColorMatrix values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   -2 -2 -2 5.5 0"/>
+          </filter>
+          <filter id="client-jotun" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .012   0 0 0 0 .118   0 0 0 0 .271   -1.23 0 0 1.025 0"/>
+          </filter>
+          <filter id="client-negus" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .70   0 0 0 0 .47   0 0 0 0 .10   1.85 0 0 -.57 0"/>
+          </filter>
+        </defs>
+      </svg>
       <div class="clients-head">
         <h2 class="label" id="client-heading">${symbol} Companies that we have worked with</h2>
         <button type="button" class="round client-toggle" aria-label="Pause company logos" aria-controls="client-rows">
@@ -215,18 +234,23 @@ export function render({assetPath = '/'} = {}) {
       </div>
     </aside>
     <section id="work" class="section wrap">
-      ${label('Our work')}
+      ${label('Selected work')}
       <div class="project-heading">
-        <h2>Projects<span>.</span></h2>
-        <div class="filters" role="group" aria-label="Filter projects by company" hidden>
+        <h2>Marketing projects<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filter projects by marketing service" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
-          ${Object.entries(companies).map(([key,{name}]) => `<button type="button" data-filter="${key}" aria-pressed="false">${name.replace('Krinfud ', '')}</button>`).join('')}
+          ${Object.entries(projectCategories).map(([key,name]) => `<button type="button" data-filter="${key}" aria-pressed="false">${name}</button>`).join('')}
         </div>
       </div>
       <div class="work-grid">${work.map(project).join('')}</div>
-      <dialog id="viewer" aria-label="Project image">
+      <dialog id="viewer" aria-label="Campaign gallery">
         <button type="button" class="close round" aria-label="Close image" autofocus>×</button>
         <img alt="">
+        <div class="viewer-controls">
+          <button type="button" class="round" aria-label="Previous campaign image">${arrow('back')}</button>
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="round" aria-label="Next campaign image">${arrow()}</button>
+        </div>
       </dialog>
     </section>
     <section id="creators" class="collab split wrap section">

@@ -15,7 +15,7 @@ The `main` branch contains a working PHP website at its root. The published file
 
 If the host serves the checkout itself on Apache, the included `.htaccess` requires directory index and rewrite overrides. It allows only the site files and certificate validation paths. Use a dedicated document root and check that `/.git/config` and `/README.md` are inaccessible. Keep the checkout outside the web root and use the deployment method above on hosts that ignore `.htaccess`. Once configured for a direct checkout, `git pull --ff-only origin main` updates the site immediately.
 
-The hero links to [Krinfud Events](https://events.kirunfud.com/) and [Sabi Media Production](https://sabi.kirunfud.com/). Each subdomain needs its own DNS, HTTPS and hosting. The main site and email use `krinfud.com`. The Digitals logo opens the company's projects, and the Projects section retains filters for all three companies.
+The hero links to [Krinfud Events](https://events.kirunfud.com/) and [Sabi Media Production](https://sabi.kirunfud.com/). Each subdomain needs its own DNS, HTTPS and hosting. The main site and email use `krinfud.com`. The Digitals logo opens the marketing portfolio. Visitors can browse all projects or filter them by Advertising, Social media, or Brand & web.
 
 ## Manual ZIP upload
 
@@ -74,9 +74,9 @@ Run `npm start` from the project root with Node.js 24.2 or newer. Open http://12
 
 ## Editing
 
-- `content.js` holds services, companies, projects, client names, contact details and keywords. A project’s `company` field controls project filtering. A company’s optional `url` sets its external hero link. The two logo rows split the client list in half. The `artwork` array controls the hero images, alternative text and stamps. The two categories in `serviceGroups` determine the order of services on the page and in the inquiry form. Each service automatically gets a dialog and a form option.
+- `content.js` holds services, companies, projects, client names, contact details and keywords. A project’s `category` matches a key in `projectCategories`. The featured campaign uses a portrait poster followed by two landscape images. A company’s optional `url` sets its external hero link. The two logo rows split the client list in half. The `artwork` array controls the hero images, alternative text and stamps. The two categories in `serviceGroups` determine the order of services on the page and in the inquiry form. Each service automatically gets a dialog and a form option.
 - `page.js` renders the landing page. `public/main.js` controls interactions. `public/styles.css` contains the brand variables and responsive layout.
-- [Desktop preview](previews/desktop.jpg) and [mobile preview](previews/mobile.jpg) show the full page with reduced motion. See the [company logos](previews/companies.png), [Services](previews/services.png) and [Projects](previews/projects.jpg) for closer views. Select any project image to view it uncropped.
+- [Desktop preview](previews/desktop.jpg) and [mobile preview](previews/mobile.jpg) show the full page with reduced motion. See the [scrolling company rows](previews/companies.png), all client logos on [desktop](previews/clients.png) and [mobile](previews/clients-mobile.png), [Services](previews/services.png) and the marketing portfolio on [desktop](previews/projects.jpg) and [mobile](previews/projects-mobile.jpg) for closer views. Select a project image to open its full gallery. Use the arrow buttons or keyboard arrows to browse the campaign.
 
 ## Verification
 

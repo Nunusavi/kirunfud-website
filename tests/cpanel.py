@@ -32,7 +32,11 @@ with TemporaryDirectory() as temp:
     assert 'href="tel:+251932263940">+251 932 263 940' in html
     assert 'Tier Service' not in html
     assert 'krinfud production' not in html.lower() and 'krinfud-production.svg' not in html
-    assert 'alt="Sabi Media Production"' in html and '>Sabi Media Production</button>' in html
+    assert 'alt="Sabi Media Production"' in html
+    portfolio = html.split('<section id="work"',1)[1].split('</section>',1)[0]
+    assert 'Marketing projects' in portfolio and 'data-filter="advertising"' in portfolio
+    assert not re.search(r'events|awards|adey|nubia',portfolio,re.I)
+    assert not any(re.search(r'work-(awards|adey|zte)-',p.name) for p in (site/'krinfud-assets/images').iterdir())
     assert (site/'krinfud-assets/sabi-media-production.png').is_file()
     assert re.findall(r'<optgroup label="([^"]+)">', html) == ['360° Marketing', 'Digital Marketing']
     assert '<option value="ttl">TTL Marketing</option>' in html
@@ -60,7 +64,10 @@ with TemporaryDirectory() as temp:
         if path != home_url and path not in company_urls and not path.startswith(('#', 'mailto:', 'tel:')):
             assert not path.startswith('/') and (site / path).is_file(), path
     for path in re.findall(r"url\(['\"]?([^'\")]+)", (assets/'styles.css').read_text()):
-        assert not path.startswith('/') and (assets / path).is_file(), path
+        if path.startswith('#'):
+            assert f'id="{path[1:]}"' in html, path
+        else:
+            assert not path.startswith('/') and (assets / path).is_file(), path
     private = home / 'krinfud-inquiries'
 
     # Capture PHP's output locally even if this machine has a working mail server.

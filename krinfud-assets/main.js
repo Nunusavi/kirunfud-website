@@ -99,15 +99,31 @@ function resetView() {
   form.hidden = false
   success.hidden = true
 }
+
+const viewer = $('#viewer')
+const viewerImage = viewer.querySelector('img')
+let campaignImages, campaignIndex
+function showCampaignImage(step) {
+  campaignIndex = (campaignIndex + step + campaignImages.length) % campaignImages.length
+  const thumbnail = campaignImages[campaignIndex]
+  viewerImage.src = thumbnail.getAttribute('src')
+  viewerImage.alt = thumbnail.alt
+  const name = thumbnail.closest('.campaign').querySelector('h3').textContent
+  viewer.querySelector('span').textContent = `${name} · ${campaignIndex + 1} of ${campaignImages.length}`
+}
+$('.viewer-controls button:first-child').onclick = () => showCampaignImage(-1)
+$('.viewer-controls button:last-child').onclick = () => showCampaignImage(1)
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showCampaignImage(-1)
+  if (event.key === 'ArrowRight') showCampaignImage(1)
+})
 document.querySelectorAll('[aria-haspopup="dialog"]').forEach(button => {
   const dialog = document.getElementById(button.getAttribute('aria-controls'))
   button.onclick = () => {
-    if (dialog.id === 'viewer') {
-      const image = dialog.querySelector('img')
-      const thumbnail = button.querySelector('img')
-      image.src = thumbnail.getAttribute('src')
-      image.width = Math.max(560, Math.round(thumbnail.naturalWidth * 1.3))
-      image.alt = thumbnail.alt
+    if (dialog === viewer) {
+      campaignImages = [...button.closest('.campaign').querySelectorAll('.portfolio img')]
+      campaignIndex = Math.max(0, campaignImages.indexOf(button.querySelector('img')))
+      showCampaignImage(0)
     }
     dialog.showModal()
     schedule()
@@ -196,12 +212,12 @@ clientToggle.onclick = () => {
 
 const filters = $('.filters')
 filters.hidden = false
-function filterProjects(company) {
+function filterProjects(category) {
   for (const button of filters.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.filter === company))
+    button.setAttribute('aria-pressed', String(button.dataset.filter === category))
   }
   for (const project of document.querySelectorAll('.campaign')) {
-    project.hidden = company !== 'all' && project.dataset.company !== company
+    project.hidden = category !== 'all' && project.dataset.category !== category
   }
 }
 for (const control of document.querySelectorAll('[data-filter], a[href="#work"]')) {

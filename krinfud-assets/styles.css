@@ -197,44 +197,69 @@ dialog li:before {content:"•";color:var(--primary);margin-right:12px}
 .statement p {max-width:54ch;color:var(--ink);margin-inline:auto}
 .clients {padding-block:clamp(36px,4vw,70px)}
 .clients-head {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.clients-head .label {margin:0}
+.clients-head .label {margin:0;max-width:none}
 .client-toggle svg {width:18px;fill:currentColor}
 .client-toggle path:last-child,.clients:has(.paused) path:first-child {display:none}
 .clients:has(.paused) path:last-child {display:block}
 #client-rows {overflow:clip;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
 .client-track,.clients ul {display:flex;width:max-content}
-.client-track {background:var(--paper);animation:scroll 55s linear infinite}
+.client-track {animation:scroll 82.5s linear infinite}
 .client-track:first-child {animation-direction:reverse}
 .paused .client-track,.client-track:hover {animation-play-state:paused}
 .clients ul {padding:0;list-style:none}
-.clients li {width:clamp(154px,16vw,262px);height:clamp(88px,8vw,130px);display:flex;align-items:center;justify-content:center}
-.clients img {width:62%;height:58%;object-fit:contain;filter:grayscale(1) brightness(.71) contrast(2.5);mix-blend-mode:multiply}
+.clients li {width:clamp(154px,16vw,262px);height:clamp(88px,8vw,130px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.clients img {width:62%;height:58%;object-fit:contain}
+/* Use the source colors to control opacity independently of the page background. */
+.clients img[src$=".webp"],.clients img[src$="client-vatika.png"] {filter:url(#client-white)}
+.clients img[src$="client-jotun.svg"] {filter:url(#client-jotun)}
+.clients img[src$="client-negus.jpg"] {height:86%;filter:url(#client-negus)}
+.clients img[src$="client-vatika.png"] {
+  width:auto;height:90%;
+  /* Follow the leaf and the wordmark inside the circular border. */
+  clip-path:polygon(5% 43%,18% 30%,38% 16%,42% 33%,75% 33%,81% 43%,82.5% 57%,
+    82.5% 67.5%,32% 70%,18% 71%,14% 75%,9% 78%,5% 70%);
+}
+.clients img[src$="client-philips.png"] {margin-top:-8%}
+.clients img[src$="client-signify.svg"] {height:21%;margin-top:-5%}
+#work {padding-top:clamp(58px,5.5vw,92px)}
 .project-heading,.filters {display:flex;align-items:center;flex-wrap:wrap}
 .project-heading {justify-content:space-between;gap:26px}
+.project-heading h2 {font-size:clamp(43px,4.7vw,80px)}
 .filters {gap:8px}
 .filters button {padding:0 1.1em;min-height:44px;background:#ebe9e3;border-radius:99px;font-size:15px;font-weight:560;letter-spacing:-.025em}
 .filters button:hover {color:var(--primary)}
 .filters button[aria-pressed=true] {color:white;background:var(--primary)}
-.work-grid {margin-top:clamp(40px,4vw,68px);grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(54px,5vw,84px) 4%}
-.campaign {display:flex;flex-direction:column}
+.work-grid {margin-top:clamp(32px,3.4vw,56px);grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(54px,5vw,84px) 4%}
+.featured {grid-column:1/-1;display:grid;align-items:center;grid-template-columns:59% 1fr;gap:5%}
+.featured h3 {font-size:clamp(36px,4vw,68px)}
+.view-campaign {display:inline-flex;align-items:center;gap:16px;margin-top:1.6em;min-height:44px;font-weight:620;color:var(--primary)}
+.view-campaign:hover .arrow {translate:3px -3px}
 .portfolio {
-  display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:clamp(6px,.7vw,12px);aspect-ratio:1.5
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.7vw,12px);
+  aspect-ratio:3.06;grid-template-rows:minmax(0,1fr)
 }
-.portfolio:is(.adey,.awards,.zte,.travel,.holland) {aspect-ratio:2.15}
+.holland {aspect-ratio:1.5;grid-template-columns:46% 1fr;grid-template-rows:1.35fr 1fr}
+.travel {aspect-ratio:2.55;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.hijra {aspect-ratio:2.55;grid-template-columns:1fr 1fr 2fr}
+.portfolio:is(.holland,.travel) button:first-child {grid-row:span 2}
 .portfolio button {min-width:0;overflow:hidden;cursor:zoom-in}
-.portfolio button:first-child {grid-row:span 2}
 .portfolio img {width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.portfolio:is(.sewasew,.hijra,.travel) img {object-fit:contain}
 .portfolio button:hover img {transform:scale(1.035)}
-#viewer {background:transparent;padding:0;max-width:94vw;max-height:94dvh;overflow:visible}
-#viewer img {max-width:92vw;height:auto;max-height:90dvh;object-fit:contain}
-#viewer .close {background:white;color:black;top:8px;right:8px}
-.campaign .mono {margin:2em 0 1em}
+#viewer {background:transparent;padding:0;width:min(92vw,950px);max-width:none;max-height:96dvh}
+#viewer img {width:100%;height:min(75dvh,86vw);object-fit:contain}
+#viewer .close {background:white;color:black;top:4px;right:4px}
+.viewer-controls {display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.viewer-controls span {color:white;font-weight:600;text-align:center}
+.viewer-controls button:hover {background:var(--secondary)}
+.campaign .mono {margin:2em 0 1em;color:var(--primary)}
+.featured .mono {margin-top:0}
 .campaign p {font-size:clamp(16px,1.16vw,20px);margin-top:1em;max-width:58ch}
+.featured p {max-width:38ch;font-size:clamp(16px,1.3vw,21px)}
 .campaign dl {display:flex;gap:10%;margin-top:22px}
 .campaign dl div {display:flex;flex-direction:column-reverse}
 dt {font-size:clamp(13px,.95vw,16px);letter-spacing:-.02em}
-dd {font-size:clamp(30px,2.9vw,48px);font-weight:640;letter-spacing:-.06em;margin-bottom:5px}
+dd {font-size:clamp(30px,2.9vw,48px);font-weight:640;letter-spacing:-.06em;margin-bottom:5px;color:var(--primary)}
 
 /* Project inquiry */
 .dark .button {background:var(--secondary);color:var(--ink)}
@@ -286,9 +311,8 @@ footer .mono {display:flex;align-items:center;gap:12px}
   :root {scroll-behavior:auto}
   .ticker {overflow-x:auto}
   .belt div[aria-hidden="true"],.clients ul[aria-hidden="true"],.client-toggle {display:none}
-  #client-rows {mask-image:none}
-  .client-track,.clients ul {width:100%}
-  .clients ul {display:grid;grid-template-columns:repeat(5,1fr)}
+  #client-rows {mask-image:none;display:grid;grid-template-columns:repeat(5,1fr)}
+  .client-track,.clients ul {display:contents}
   .clients li {width:auto;min-width:0}
   .clients img {min-width:0}
   *,*::before,*::after {transition:none!important;animation:none!important}
@@ -319,6 +343,9 @@ footer .mono {display:flex;align-items:center;gap:12px}
   #contact h2 {max-width:17ch;font-size:clamp(48px,7.5vw,69px)}
   .details {margin-top:32px}
   .campaign h3 {font-size:27px}
+  .featured {grid-template-columns:53% 1fr}
+  .featured h3 {font-size:34px}
+  .view-campaign {margin-top:.6em}
   .campaign dl {gap:16px}
 }
 @media(max-width:740px) {
@@ -341,7 +368,7 @@ footer .mono {display:flex;align-items:center;gap:12px}
   .companies img {width:100%}
   .filters {gap:5px}
   .filters button {font-size:clamp(12px,3.4vw,15px);padding-inline:.62em}
-  .clients ul {grid-template-columns:repeat(2,1fr)}
+  #client-rows {grid-template-columns:repeat(2,1fr)}
   .clients img {width:70%}
   .controls {gap:7px;align-self:center;margin-top:16px}
   .controls .round {width:40px;height:40px}
@@ -364,6 +391,13 @@ footer .mono {display:flex;align-items:center;gap:12px}
   .service>button {font-size:clamp(18px,4.8vw,22px);padding-block:12px;gap:12px}
   .more {width:32px;height:32px;font-size:22px}
   .work-grid {gap:52px}
+  .featured {display:block}
+  .featured p {max-width:unset}
+  .portfolio:not(.holland,.hijra,.travel) {grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1.5}
+  .portfolio:not(.holland,.hijra,.travel) button:first-child {grid-row:span 2}
+  .hijra {grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:.9}
+  .hijra button:last-child {grid-column:span 2}
+  .viewer-controls {gap:12px;font-size:14px}
   .campaign .mono {margin:20px 0 12px}
   .campaign h3 {font-size:29px}
   .campaign dl {gap:44px}
@@ -373,12 +407,13 @@ footer .mono {display:flex;align-items:center;gap:12px}
   footer .mono {justify-self:end;font-size:11px}
 }
 @media(max-width:555px) {
+  .filters {display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters button {font-size:14px}
   form {grid-template-columns:minmax(0,1fr);gap:22px}
   form button {width:100%}
   .close {width:36px;height:36px;top:14px;right:14px}
 }
 @media(max-width:375px) {
-  .filters {display:grid;width:100%;grid-template-columns:1fr 2fr}
   .topbar {gap:7px}
 
   .topbar .button {font-size:12px;padding:0 11px;gap:6px}

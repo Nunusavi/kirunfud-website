@@ -30,17 +30,30 @@ Maintain this exact double-wide 2:1 diptych of two separate square collages. Lea
 
 ## Work and client materials
 
-The 2026 profile (`00.pdf`) supplies the company logos and six project galleries below. Page numbers count the cover as page one. Only the extracted WebP assets in `public/images` are served.
+The 2026 profile (`00.pdf`) supplies the original 20 company logos and four marketing galleries below. Page numbers count the cover as page one. Only the extracted WebP assets in `public/images` are served from this profile.
 
 | Files | Source pages |
 | --- | --- |
-| client-* used in the two company rows | 5, except ZTE from 56 |
+| Original client logos | 5, except ZTE from 56 |
 | work-icog | 14, iCog and Curious Learning |
 | work-beu | 19, beU Delivery. Page 50 also shows the TV commercial |
 | work-holland | 27, Holland Dairy |
 | work-travel | 44, Travel Ethiopia |
-| work-zte | 56, ZTE nubia |
-| work-awards | 57, Creative Awards |
+
+The additional client logos are stored locally in `public/images`. The client rows use SVG filters to make the white backdrops transparent, show Jotun’s navy mark without the red and yellow panel, and show the Negus Malt emblem in a darker gold for contrast on the light page. CSS clips the outer ring around Vatika. The original files are unchanged. Philips and Signify share one spot in the row.
+
+| Client | Artwork source |
+| --- | --- |
+| Arifpay | [Logo.et](https://logo.et/logo/arifpay) |
+| Kuriftu Resorts | [Logo.et](https://logo.et/logo/kuriftu-resorts) |
+| Habesha Beer | [Habesha Breweries on Logo.et](https://logo.et/logo/habesha-breweries) |
+| Negus Malt | [Negus Malt channel emblem](https://www.youtube.com/@NegusMalt) |
+| BGI Ethiopia | [BGI Ethiopia lion emblem](https://www.bgiethiopia.com/logo-small.svg) |
+| Jotun | [Jotun](https://www.jotun.com/globalassets-b2b/.com/jotun-logo.svg) |
+| Dabur | [Dabur](https://www.dabur.com/static/images/dabur-logo.png) |
+| Vatika Hair Oil | [Vatika Naturals logo](https://cdn.salla.sa/aeogjR/I0glXtRmleOhRzRbiXvfoEDk08HiR3I6woRI8aCQ.png) |
+| Coca-Cola | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg) |
+| Philips Signify | [Philips](https://www.signify.com/content/dam/signify/master/homepage/logo-philips.png) and [Signify](https://www.signify.com/content/dam/signify-multibrand/master/navigation/logo/signify-logo.svg) |
 
 The hero links use the supplied Krinfud Digitals and Events SVGs. The Sabi Media Production link and Bole stamp use `public/sabi-media-production.png`, an unchanged copy of the supplied burgundy `Sabi Logo Media and production-06.png`. The following galleries come from the earlier *Krinfud Digitals Company Profille 2025.pdf*.
 
@@ -51,9 +64,8 @@ The hero links use the supplied Krinfud Digitals and Events SVGs. The Sabi Media
 | work-hahu | 23, Hahu.jobs × Awaqi |
 | work-kadisco | 26, Kadisco Asian Paints |
 | work-hijra | 39 and 43, Hijra Bank stationery and web |
-| work-adey | 61, Adey Music Fest |
 
-The three sets of campaign metrics are from the original website brief. The TikTok Creative Awards description follows [Mack Dereje’s account of organizing the event](https://www.linkedin.com/posts/mack-dereje-24564b145_ethiopiancreativeawards-tiktokcreativeawards-activity-7473618769303572481-oWiA).
+The three sets of campaign metrics are from the original website brief. The retired event galleries for Adey Music Fest, ZTE nubia and the Creative Awards remain in the source library. The marketing portfolio and cPanel build omit them.
 
 The footer uses a white version of the supplied Krinfud Digitals Logo-01.svg in `public/wordmark.svg`.
 

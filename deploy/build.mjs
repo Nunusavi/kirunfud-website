@@ -18,7 +18,7 @@ const serviceNames = Object.fromEntries(services.map(s => [s.id,s.name]))
 serviceNames.other = 'Help me decide'
 const handler = (await readFile('deploy/inquiry.php','utf8')).replace('/* SERVICE_NAMES */',
   () => JSON.stringify(serviceNames))
-const files = new Set([...html.matchAll(/(?:href|src|srcset|content)="krinfud-assets\/([\w/-]+\.(?:svg|png|woff2|webp|js))"/g),
+const files = new Set([...html.matchAll(/(?:href|src|srcset|content)="krinfud-assets\/([\w/-]+\.(?:svg|png|jpg|woff2|webp|js))"/g),
   ...css.matchAll(/url\('?([\w/-]+\.(?:svg|woff2))/g)].map(m=>m[1]))
 for (const folder of ['fonts','images']) await mkdir(assets+folder, {recursive:true})
 for (const file of [...files,shareImage,'fonts/Inter-LICENSE.txt','fonts/JetBrainsMono-LICENSE.txt']) {

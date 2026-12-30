@@ -6,7 +6,7 @@ import {firefox} from 'playwright-core'
 import axe from 'axe-core'
 import {createApp} from '../server.js'
 import {openStore} from '../inquiries.js'
-import {services,serviceGroups,contact,clients,companies,work} from '../content.js'
+import {services,serviceGroups,contact,clients,companies,projectCategories,work} from '../content.js'
 
 const dir = mkdtempSync(join(tmpdir(),'krinfud-browser-'))
 const store = openStore(dir)
@@ -60,15 +60,20 @@ try {
         const path = join(process.env.SCREENSHOTS,width === 1440 ? "desktop" : "mobile")
         await page.screenshot({path:path+".jpg",quality:90,fullPage:true})
         await page.screenshot({path:path+"-hero.png"})
+        await page.setViewportSize({width,height:1700})
+        await page.locator('.clients').evaluate(el=>el.scrollIntoView({block:'center'}))
+        await page.locator('.clients').screenshot({path:join(process.env.SCREENSHOTS,width === 1440 ? 'clients.png' : 'clients-mobile.png')})
+        await page.setViewportSize({width,height})
+        await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}))
         if (width === 1440) {
           await page.setViewportSize({width,height:1290})
           await page.locator('#services').evaluate(el=>el.scrollIntoView())
           await page.screenshot({path:join(process.env.SCREENSHOTS,'services.png')})
           await page.setViewportSize({width,height})
-          await page.locator('#work').evaluate(el=>el.scrollIntoView())
-          await page.screenshot({path:join(process.env.SCREENSHOTS,'projects.jpg'),quality:92})
-          await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}))
         }
+        await page.locator('#work').evaluate(el=>el.scrollIntoView())
+        await page.screenshot({path:join(process.env.SCREENSHOTS,width === 1440 ? 'projects.jpg' : 'projects-mobile.jpg'),quality:92})
+        await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}))
       }
       await page.evaluate(axe.source)
       const violations = await page.evaluate(async ()=>(await window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]))
@@ -82,11 +87,17 @@ try {
   assert.equal(await page.locator('.stamp img[src="/mark.svg"]').count(),3)
   assert.equal(await page.locator('.stamp-bole img').getAttribute('src'),'/sabi-media-production.png')
   assert.equal(await page.locator('.companies [data-company="sabi"] img').getAttribute('alt'),'Sabi Media Production')
-  assert.equal(await page.locator('.filters [data-filter="sabi"]').innerText(),'Sabi Media Production')
+  assert.deepEqual(await page.locator('.filters button').allTextContents(),['All',...Object.values(projectCategories)])
+  assert.doesNotMatch(await page.locator('#work').innerHTML(),/events|awards|adey|nubia/i)
   assert.equal(await page.locator('h1').innerText(),'Krinfud\nDigitals.')
-  assert.equal(await page.locator('#work h2').innerText(),'Projects.')
+  assert.equal(await page.locator('#work h2').innerText(),'Marketing projects.')
   assert.equal(await page.locator('.campaign:visible').count(),work.length)
-  assert.equal(await page.locator('.clients img:visible').count(),Object.keys(clients).length)
+  assert.deepEqual(await page.locator('.clients li:visible').evaluateAll(items =>
+    items.map(item => item.querySelector('img').alt)), clients.map(([name]) => name))
+  assert.ok(await page.locator('.clients img').evaluateAll(logos => logos.every(logo => {
+    const style = getComputedStyle(logo)
+    return style.mixBlendMode === 'normal' && !style.filter.includes('grayscale')
+  })))
   assert.equal(await page.locator('.client-track').count(),2)
   assert.equal(await page.locator('.client-toggle').isVisible(),false)
   await page.emulateMedia({reducedMotion:'no-preference'})
@@ -134,14 +145,27 @@ try {
   }
   await click('.companies [data-company="digitals"]')
   await hash('work')
-  assert.equal(await page.locator('.filters [aria-pressed=true]').getAttribute('data-filter'),'digitals')
-  for (const key of Object.keys(companies)) {
+  assert.equal(await page.locator('.filters [aria-pressed=true]').getAttribute('data-filter'),'all')
+  for (const key of Object.keys(projectCategories)) {
     await click('.filters [data-filter="'+key+'"]')
     assert.equal(await page.locator('.filters [aria-pressed=true]').getAttribute('data-filter'),key)
-    assert.deepEqual(await page.locator('.campaign:visible h3').allTextContents(),work.filter(w=>w.company===key).map(w=>w.name))
+    const expected = work.filter(w=>w.category===key).map(w=>w.name)
+    assert.ok(expected.length)
+    assert.deepEqual(await page.locator('.campaign:visible h3').allTextContents(),expected)
   }
   await click('.filters [data-filter="all"]')
   assert.equal(await page.locator('.campaign:visible').count(),work.length)
+  await click('.view-campaign')
+  assert.equal(await page.locator('.viewer-controls span').innerText(),'Holland Dairy · 1 of 3')
+  await page.keyboard.press('ArrowLeft')
+  assert.equal(await page.locator('#viewer img').getAttribute('src'),'/images/work-holland-2.webp')
+  await click('[aria-label="Next campaign image"]')
+  assert.equal(await page.locator('#viewer img').getAttribute('src'),'/images/work-holland-0.webp')
+  await page.keyboard.press('Escape')
+  await click('.sewasew button:first-child')
+  await click('[aria-label="Previous campaign image"]')
+  assert.equal(await page.locator('#viewer img').getAttribute('src'),'/images/work-sewasew-2.webp')
+  await page.keyboard.press('Escape')
   for (const index of [0,1,2]) {
     const tile = page.locator('.portfolio button').nth(index)
     await tile.click()
@@ -204,6 +228,13 @@ try {
     await click('nav a[href="#'+target+'"]')
     await hash(target)
     assert.equal(await page.getAttribute('.menu','aria-expanded'),'false')
+    if (target === 'work') {
+      await click('[data-filter="social"]')
+      await click('.awash button:first-child')
+      await click('[aria-label="Next campaign image"]')
+      assert.equal(await page.locator('#viewer img').getAttribute('src'),'/images/work-awash-0.webp')
+      await click('#viewer .close')
+    }
   }
   await click('button[aria-controls="web"]')
   await click('dialog[open] a')
