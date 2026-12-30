@@ -2,7 +2,7 @@
 
 The built-in image generation tool made the city collages and illustrative studio photographs. The CBE building in the first slide is a cutout of the supplied photograph. The other landmarks are artistic interpretations. The trophy comes from the supplied `Trophy.png`, converted to a transparent WebP at `public/images/trophy.webp`. It is a separate layer over Friendship Park. The 2026 event name matches its engraving and [Krinfud’s announcement](https://www.linkedin.com/company/krinfuddigitals).
 
-The desktop and tablet header uses the supplied Krinfud Digitals Logo-01.svg, copied to `public/krinfud-digitals.svg`. The mobile header, Krinfud stamps and section labels use the Krinfud symbol in `public/mark.svg`. The favicon uses the supplied yellow Artboard 10 SVG, copied to `public/yellow-mark.svg`.
+The desktop and tablet header uses the supplied Krinfud Digitals Logo-01.svg, copied to `public/krinfud-digitals.svg`. The mobile header, Krinfud stamps and section labels use the burgundy Krinfud symbol in `public/mark.svg`. The same symbol supplies the transparent 192 × 192 `public/favicon.png` for Google Search and browser tabs, plus `public/favicon.ico` with 16, 32, 48, 96 and 192 pixel versions.
 
 ## Current hero images
 

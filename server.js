@@ -7,7 +7,7 @@ import {robots, sitemap} from './seo.js'
 
 const types = {
   '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.webp':'image/webp', '.woff2':'font/woff2',
-  '.js':'text/javascript', '.css':'text/css', '.txt':'text/plain'
+  '.ico':'image/vnd.microsoft.icon', '.js':'text/javascript', '.css':'text/css', '.txt':'text/plain'
 }
 const headers = {
   'Content-Security-Policy':"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'",

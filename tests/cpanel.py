@@ -18,14 +18,16 @@ with TemporaryDirectory() as temp:
     site = public / 'studio'
     with ZipFile('dist/krinfud-cpanel.zip') as archive:
         assert not archive.testzip()
-        assert all(Path(n).suffix in ['', '.php', '.html', '.css', '.js', '.webp', '.svg', '.png', '.woff2', '.txt', '.jpg', '.xml']
+        assert all(Path(n).suffix in ['', '.php', '.html', '.css', '.js', '.webp', '.svg', '.png', '.ico', '.woff2', '.txt', '.jpg', '.xml']
                    for n in archive.namelist())
         for item in archive.infolist():
             if not item.is_dir():
                 assert Path(item.filename).read_bytes() == archive.read(item), item.filename
         archive.extractall(site)
-    assert {item.name for item in site.iterdir()} == {'index.html', 'inquiry.php', 'krinfud-assets', 'robots.txt', 'sitemap.xml'}
+    assert {item.name for item in site.iterdir()} == {'index.html', 'inquiry.php', 'krinfud-assets', 'robots.txt', 'sitemap.xml', 'favicon.ico'}
     html = (site / 'index.html').read_text()
+    assert 'rel="icon" href="krinfud-assets/favicon.png" type="image/png" sizes="192x192"' in html
+    assert (site/'krinfud-assets/favicon.png').read_bytes() in (site/'favicon.ico').read_bytes()
     assert 'action="inquiry.php"' in html and 'budget' not in html.lower()
     assert 'hello@krinfud.example' not in html and '+251 900 000 000' not in html
     assert 'href="mailto:contact@krinfud.com">contact@krinfud.com' in html

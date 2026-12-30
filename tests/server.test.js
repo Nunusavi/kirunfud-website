@@ -68,6 +68,13 @@ test('serve search metadata and its referenced images without JavaScript', async
   const {body:html} = await get('/')
   const home = 'https://krinfud.com/'
   assert.ok(html.includes(`rel="canonical" href="${home}"`))
+  assert.ok(html.includes('rel="icon" href="/favicon.png" type="image/png" sizes="192x192"'))
+  const icon = await get('/favicon.png')
+  assert.equal(icon.headers['Content-Type'],'image/png')
+  assert.deepEqual([icon.body.readUInt32BE(16),icon.body.readUInt32BE(20)],[192,192])
+  const fallback = await get('/favicon.ico')
+  assert.equal(fallback.headers['Content-Type'],'image/vnd.microsoft.icon')
+  assert.ok(fallback.body.includes(icon.body))
   assert.ok((await get('/robots.txt')).body.includes(`Sitemap: ${home}sitemap.xml`))
   const map = await get('/sitemap.xml')
   assert.match(map.headers['Content-Type'],/^application\/xml/)

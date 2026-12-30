@@ -2,7 +2,7 @@
 
 ## Publish from GitHub
 
-The `main` branch contains a working PHP website at its root. The published files are `index.html`, `inquiry.php`, `robots.txt`, `sitemap.xml` and `krinfud-assets/`. The server needs PHP 8 or newer, private storage beside the document root and outgoing mail. A fresh checkout needs no build, npm install or ZIP extraction on the host.
+The `main` branch contains a working PHP website at its root. The published files are `index.html`, `favicon.ico`, `inquiry.php`, `robots.txt`, `sitemap.xml` and `krinfud-assets/`. The server needs PHP 8 or newer, private storage beside the document root and outgoing mail. A fresh checkout needs no build, npm install or ZIP extraction on the host.
 
 ### cPanel Git Version Control
 
@@ -22,7 +22,7 @@ The hero links to [Krinfud Events](https://events.kirunfud.com/) and [Sabi Media
 Use **[krinfud-cpanel.zip](dist/krinfud-cpanel.zip)**. The website is already built. The inquiry form needs PHP 8.0 or newer and permission to create a private folder beside `public_html`. Email notifications use the host’s PHP mail service. No Node.js, database or terminal commands are required on the host.
 
 1. Open **cPanel → File Manager** and select the domain’s document root, usually `public_html`. Back up an existing site first. For a trial run, create an empty `preview` folder there and open it.
-2. Choose **Upload** and select only `krinfud-cpanel.zip`. Return to File Manager, select the ZIP and choose **Extract** into that same folder. You should see `index.html`, `inquiry.php`, `krinfud-assets/`, `robots.txt` and `sitemap.xml` together. Remove the uploaded ZIP after extraction.
+2. Choose **Upload** and select only `krinfud-cpanel.zip`. Return to File Manager, select the ZIP and choose **Extract** into that same folder. You should see `index.html`, `favicon.ico`, `inquiry.php`, `krinfud-assets/`, `robots.txt` and `sitemap.xml` together. Remove the uploaded ZIP after extraction.
 3. Visit your domain over HTTPS, adding `/preview/` if you used the preview folder. Submit a test inquiry and check both the inbox and the saved entry.
 
 If the old homepage appears, check the domain’s document root and look for a competing homepage such as `index.php`. Test in an empty preview folder before replacing an existing site. If the form fails, check the PHP version in [MultiPHP Manager](https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/) and confirm the host permits private file storage.
@@ -34,6 +34,8 @@ The contact section links to [contact@krinfud.com](mailto:contact@krinfud.com) a
 The preferred homepage is `https://krinfud.com/`. Both the Node server and the cPanel build use `seo.js` for the page title, description, canonical URL, structured data, social cards, sitemap and robots file. The sitemap lists only the homepage because the other sections use anchors. A copy in a preview folder still points search engines to the production URL.
 
 After publishing in the domain root, open [the sitemap](https://krinfud.com/sitemap.xml) and [the share image](https://krinfud.com/krinfud-assets/images/krinfud-digitals.jpg). In [Google Search Console](https://search.google.com/search-console), select the verified site, submit `sitemap.xml` under **Sitemaps**, then inspect the homepage URL and choose **Request indexing**. Google [chooses snippets](https://developers.google.com/search/docs/appearance/snippet) and [preview images](https://developers.google.com/search/docs/appearance/google-images) automatically.
+
+The homepage links to a [192 × 192 burgundy favicon](krinfud-assets/favicon.png) for browser tabs and Google Search. The root [favicon.ico](favicon.ico) provides the same mark in five sizes. [Google updates favicons after recrawling the homepage](https://developers.google.com/search/docs/appearance/favicon-in-search).
 
 The [example search result](previews/search.png) illustrates one possible layout. The [1200 × 630 sharing image](public/images/krinfud-digitals.jpg) uses the first hero artwork. Refresh these previews when changing the brand or messaging.
 

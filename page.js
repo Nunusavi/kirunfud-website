@@ -144,7 +144,7 @@ export function render({assetPath = '/'} = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${searchMetadata(assetPath)}
   <meta name="theme-color" content="#f9f8f4">
-  <link rel="icon" href="/yellow-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/main.js"></script>

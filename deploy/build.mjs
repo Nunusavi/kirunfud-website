@@ -25,6 +25,7 @@ for (const file of [...files,shareImage,'fonts/Inter-LICENSE.txt','fonts/JetBrai
   await copyFile('public/'+file,assets+file)
 }
 await writeFile(dir+'/index.html',html)
+await copyFile('public/favicon.ico',dir+'/favicon.ico')
 await writeFile(dir+'/robots.txt',robots)
 await writeFile(dir+'/sitemap.xml',sitemap)
 await writeFile(assets+'styles.css',css)
