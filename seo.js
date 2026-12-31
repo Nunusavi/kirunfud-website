@@ -4,8 +4,8 @@ const home = 'https://krinfud.com/'
 const {name, logo} = companies.digitals
 const title = `${name} | Creative Advertising Agency in Ethiopia`
 const description = 'Krinfud Digitals is a leading Ethiopian creative, advertising, branding, and integrated marketing communications agency headquartered in Addis Ababa, Ethiopia.'
-export const shareImage = 'images/krinfud-digitals.jpg'
-const shareAlt = 'Krinfud Digitals, advertising, marketing communications, and brand strategy for Africa, with an Addis Ababa skyline collage'
+export const shareImage = 'images/krinfud-icon.png'
+const shareAlt = 'Burgundy Krinfud Digitals icon on an off-white background'
 
 export const robots = `User-agent: *
 Allow: /
@@ -39,7 +39,7 @@ export function searchMetadata(assetPath) {
       },
       {
         '@type': 'WebPage', name: title, url: home, description, inLanguage: 'en',
-        isPartOf: website, about: organization, primaryImageOfPage: assets + 'images/addis.webp'
+        isPartOf: website, about: organization, primaryImageOfPage: assets + shareImage
       }
     ]
   }
@@ -53,7 +53,7 @@ export function searchMetadata(assetPath) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${assets + shareImage}">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${shareAlt}">
