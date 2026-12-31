@@ -62,8 +62,11 @@ with TemporaryDirectory() as temp:
     for url in [meta['og:image'],nodes['Organization']['logo'],nodes['WebPage']['primaryImageOfPage']]:
         assert url.startswith(home_url) and (site/url[len(home_url):]).is_file(), url
     assets = site / 'krinfud-assets'
+    assert meta['og:image'] == home_url + 'krinfud-assets/images/krinfud-logo.png'
+    assert (assets/'images/krinfud-icon.png').read_bytes() == (assets/'images/krinfud-logo.png').read_bytes()
+    assert (assets/'images/krinfud-digitals.jpg').is_file()
     for path in re.findall(r'(?:href|src|srcset|action)="([^"]+)"', html):
-        if path != home_url and path not in company_urls and not path.startswith(('#', 'mailto:', 'tel:')):
+        if path not in (home_url, meta['og:image']) and path not in company_urls and not path.startswith(('#', 'mailto:', 'tel:')):
             assert not path.startswith('/') and (site / path).is_file(), path
     for path in re.findall(r"url\(['\"]?([^'\")]+)", (assets/'styles.css').read_text()):
         if path.startswith('#'):

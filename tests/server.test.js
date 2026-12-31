@@ -80,12 +80,13 @@ test('serve search metadata and its referenced images without JavaScript', async
   assert.match(map.headers['Content-Type'],/^application\/xml/)
   assert.ok(map.body.includes(`<loc>${home}</loc>`))
   const image = html.match(/property="og:image" content="([^"]+)"/)[1]
-  assert.equal(image, home + 'images/krinfud-icon.png')
+  assert.equal(image, home + 'images/krinfud-logo.png')
+  assert.ok(html.includes(`rel="image_src" href="${image}"`))
   assert.ok(html.includes(`name="twitter:image" content="${image}"`))
   const preview = await get(new URL(image).pathname)
   assert.equal(preview.headers['Content-Type'],'image/png')
   assert.equal(preview.body.readUInt32BE(0),0x89504e47)
-  assert.deepEqual([preview.body.readUInt32BE(16),preview.body.readUInt32BE(20)],[1200,630])
+  assert.deepEqual([preview.body.readUInt32BE(16),preview.body.readUInt32BE(20)],[1200,1200])
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
   for (const node of schema['@graph']) {
     assert.equal(node.url,home)

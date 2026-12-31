@@ -4,8 +4,8 @@ const home = 'https://krinfud.com/'
 const {name, logo} = companies.digitals
 const title = `${name} | Creative Advertising Agency in Ethiopia`
 const description = 'Krinfud Digitals is a leading Ethiopian creative, advertising, branding, and integrated marketing communications agency headquartered in Addis Ababa, Ethiopia.'
-export const shareImage = 'images/krinfud-icon.png'
-const shareAlt = 'Burgundy Krinfud Digitals icon on an off-white background'
+export const shareImage = 'images/krinfud-logo.png'
+const shareAlt = 'Full Krinfud Digitals logo in burgundy on an off-white background'
 
 export const robots = `User-agent: *
 Allow: /
@@ -47,6 +47,7 @@ export function searchMetadata(assetPath) {
   <meta name="description" content="${description}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="${home}">
+  <link rel="image_src" href="${assets + shareImage}">
   <meta property="og:site_name" content="${name}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${home}">
@@ -55,7 +56,7 @@ export function searchMetadata(assetPath) {
   <meta property="og:image" content="${assets + shareImage}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="${shareAlt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">

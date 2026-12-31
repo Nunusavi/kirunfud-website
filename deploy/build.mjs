@@ -21,7 +21,9 @@ const handler = (await readFile('deploy/inquiry.php','utf8')).replace('/* SERVIC
 const files = new Set([...html.matchAll(/(?:href|src|srcset|content)="krinfud-assets\/([\w/-]+\.(?:svg|png|jpg|woff2|webp|js))"/g),
   ...css.matchAll(/url\('?([\w/-]+\.(?:svg|woff2))/g)].map(m=>m[1]))
 for (const folder of ['fonts','images']) await mkdir(assets+folder, {recursive:true})
-for (const file of [...files,shareImage,'fonts/Inter-LICENSE.txt','fonts/JetBrainsMono-LICENSE.txt']) {
+// Overwrite the two previous share images for clients that saved their URLs.
+const previousPreviews = ['images/krinfud-digitals.jpg', 'images/krinfud-icon.png']
+for (const file of [...files,shareImage,...previousPreviews,'fonts/Inter-LICENSE.txt','fonts/JetBrainsMono-LICENSE.txt']) {
   await copyFile('public/'+file,assets+file)
 }
 await writeFile(dir+'/index.html',html)
