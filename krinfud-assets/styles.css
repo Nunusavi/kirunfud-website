@@ -436,3 +436,13 @@ footer .mono {display:flex;align-items:center;gap:12px}
   .company-links a {grid-template-columns:auto 1fr;gap:4px 12px;padding-block:12px}
   .company-links strong {grid-column:2}
 }
+
+/* Client logos: darker grey */
+.clients img {filter:brightness(0) opacity(.7)}
+
+.clients img[src$=".webp"],
+.clients img[src$=".png"] {filter:url(#client-white) brightness(0) opacity(.7)}
+
+.clients img[src$="client-jotun.svg"] {filter:url(#client-jotun) brightness(0) opacity(.7)}
+.clients img[src$="client-negus.jpg"] {filter:url(#client-negus) brightness(0) opacity(.7)}
+.clients img[src$="client-nib.webp"] {filter:url(#client-white) grayscale(1) opacity(.8)}

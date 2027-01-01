@@ -146,7 +146,7 @@ export function render({assetPath = '/'} = {}) {
   <meta name="theme-color" content="#f9f8f4">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
   <script defer src="/main.js"></script>
 </head>
 <body>
