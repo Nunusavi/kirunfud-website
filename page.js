@@ -172,10 +172,17 @@ export function render({assetPath = '/'} = {}) {
           <div class="location mono">${globe} Addis Ababa, Ethiopia <span aria-hidden="true">•</span> Est. 2019</div>
           <h1>Krinfud<br>Digitals<span>.</span></h1>
           <p>Advertising, <span>Marketing Communications,</span> <span>and Brand Strategy for Africa</span></p>
-          <div class="companies" role="group" aria-label="Our companies">
-            ${Object.entries(companies).map(([key,{name,logo,url}]) => `<a href="${url || '#work'}" data-company="${key}"${url ? '' : ` aria-label="View ${name} projects"`}>
-              <img src="/${logo}" alt="${name}" width="120" height="57">
-            </a>`).join('')}
+                 <div class="company-links" role="group" aria-label="Our companies">
+            <a href="${companies.events.url}">
+              <svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M7 14h1m4 0h1m4 0h1M7 17h1m4 0h1"/></svg>
+              <span>Planning an event?</span>
+              <strong>Visit Krinfud Events ${arrow()}</strong>
+            </a>
+            <a href="${companies.sabi.url}">
+              <svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>
+              <span>Need video production?</span>
+              <strong>Visit Sabi Media ${arrow()}</strong>
+            </a>
           </div>
         </div>
         ${gallery()}
